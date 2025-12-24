@@ -7,7 +7,16 @@
         :style="{ height: itemHeight + 'px', top: idx * itemHeight + 'px' }"
         class="tree-item"
       >
-        <div class="tree-item-content" :style="{ paddingLeft: item.level * indent + 'px' }">
+        <div 
+          class="tree-item-content" 
+          :style="{ paddingLeft: item.level * indent + 'px' }"
+          draggable="true"
+          @dragstart="(e) => handleDragStart(e, item)"
+          @dragover="(e) => handleDragOver(e, item)"
+          @dragleave="handleDragLeave"
+          @drop="handleDrop"
+          @dragend="handleDragEnd"
+        >
           <span
             v-if="item.hasChildren"
             :class="['tree-expand-icon', item.expanded ? 'expanded' : '']"
@@ -19,12 +28,14 @@
           <span class="tree-node-text" @click="handleClick(item)">{{ item.label }}</span>
         </div>
       </div>
+      <div v-if="dragState.isDragging" class="drag-indicator" :style="indicatorStyle"></div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, onMounted, watch, nextTick, toRef } from 'vue';
+import useTreeDrag from './useTreeDrag';
 
 interface TreeData {
   id: string | number;
@@ -71,6 +82,17 @@ const totalHeight = computed(() => totalItems.value * props.itemHeight);
 const visibleItems = computed(() => {
   return flattenedList.value.slice(visibleStart.value, visibleEnd.value);
 });
+
+// 拖拽功能
+const { 
+  dragState, 
+  indicatorStyle, 
+  handleDragStart, 
+  handleDragOver, 
+  handleDragLeave, 
+  handleDrop, 
+  handleDragEnd 
+} = useTreeDrag(flattenedList as Ref<FlattenedTreeItem[]>, toRef(props, 'itemHeight'));
 
 const flattenTree = (data: TreeData[], level = 0, parentKey: string | number | null = null, startIndex = 0): FlattenedTreeItem[] => {
   const result: FlattenedTreeItem[] = [];
@@ -243,5 +265,18 @@ watch(() => props.data, updateFlattenedList, { deep: true });
   text-overflow: ellipsis;
   white-space: nowrap;
   user-select: none;
+}
+
+.tree-item-content[draggable="true"] {
+  cursor: grab;
+}
+
+.tree-item-content[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.drag-indicator {
+  z-index: 10;
+  transition: all 0.2s ease;
 }
 </style>
