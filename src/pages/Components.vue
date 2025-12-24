@@ -1,3 +1,69 @@
+<script setup lang="ts">
+import Tree from '../components/Tree.vue';
+
+const treeData = [
+  {
+    id: 1,
+    label: '文件系统',
+    children: [
+      {
+        id: 2,
+        label: '文档',
+        children: [
+          { id: 3, label: '工作报告.docx' },
+          { id: 4, label: '项目规划.pdf' },
+          { id: 5, label: '财务报表.xlsx' }
+        ]
+      },
+      {
+        id: 6,
+        label: '图片',
+        children: [
+          { id: 7, label: '风景照' },
+          { id: 8, label: '产品截图' },
+          { id: 9, label: '头像' }
+        ]
+      },
+      {
+        id: 10,
+        label: '视频',
+        children: [
+          { id: 11, label: '会议记录.mp4' },
+          { id: 12, label: '产品演示.mov' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 13,
+    label: '应用程序',
+    children: [
+      {
+        id: 14,
+        label: '开发工具',
+        children: [
+          { id: 15, label: 'Visual Studio Code' },
+          { id: 16, label: 'WebStorm' },
+          { id: 17, label: 'Docker' }
+        ]
+      },
+      {
+        id: 18,
+        label: '办公软件',
+        children: [
+          { id: 19, label: 'Microsoft Office' },
+          { id: 20, label: 'WPS Office' }
+        ]
+      }
+    ]
+  }
+];
+
+const handleTreeClick = (item: any) => {
+  console.log('点击了节点:', item);
+};
+</script>
+
 <template>
   <div class="components-page">
     <div class="container">
@@ -105,6 +171,17 @@
   &lt;div&gt;列 2&lt;/div&gt;
   &lt;div&gt;列 3&lt;/div&gt;
 &lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- 树形组件 -->
+      <section class="component-section">
+        <h2>树形组件 Tree</h2>
+        <div class="component-demo">
+          <Tree :data="treeData" @click="handleTreeClick" />
+        </div>
+        <div class="code-example">
+          <pre><code>&lt;Tree :data="treeData" @click="handleTreeClick" /&gt;</code></pre>
         </div>
       </section>
 
