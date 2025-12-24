@@ -6,6 +6,9 @@
         :key="item.key"
         :style="{ height: itemHeight + 'px', top: idx * itemHeight + 'px' }"
         class="tree-item"
+        :data-index="item.index"
+        draggable="true"
+        @dragstart="handleDragStart($event, item)"
       >
         <div class="tree-item-content" :style="{ paddingLeft: item.level * indent + 'px' }">
           <span
@@ -25,6 +28,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, watch, nextTick, toRef } from 'vue';
+import { useTreeDrag } from './useTreeDrag';
 
 interface TreeData {
   id: string | number;
@@ -58,12 +62,16 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits<{
   click: [item: FlattenedTreeItem];
+  drag: [draggedItem: FlattenedTreeItem, targetItem: FlattenedTreeItem, position: 'before' | 'after' | 'inside'];
 }>();
 
 const containerRef = ref<HTMLDivElement | null>(null);
 const flattenedList = ref<FlattenedTreeItem[]>([]);
 const visibleStart = ref(0);
 const visibleEnd = ref(0);
+
+// 使用拖拽钩子
+const { handleDragStart, handleDragEnd, handleDragOver, handleDrop } = useTreeDrag(containerRef, flattenedList, emit);
 
 const containerHeight = ref(0);
 const totalItems = computed(() => flattenedList.value.length);
@@ -202,6 +210,14 @@ watch(() => props.data, updateFlattenedList, { deep: true });
   width: 100%;
 }
 
+.tree-item[draggable="true"] {
+  cursor: grab;
+}
+
+.tree-item[draggable="true"]:hover {
+  cursor: grabbing;
+}
+
 .tree-item-content {
   display: flex;
   align-items: center;
@@ -213,6 +229,15 @@ watch(() => props.data, updateFlattenedList, { deep: true });
 
 .tree-item-content:hover {
   background-color: #f3f4f6;
+}
+
+.tree-item.dragging .tree-item-content {
+  background-color: #e5e7eb;
+  opacity: 0.5;
+}
+
+.tree-item.dragover .tree-item-content {
+  background-color: #dbeafe;
 }
 
 .tree-expand-icon {

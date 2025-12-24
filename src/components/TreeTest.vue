@@ -7,7 +7,7 @@
       <button @click="generateSmallData" class="btn btn-secondary">生成 100 条数据</button>
       <span class="data-count">数据量: {{ treeData.length }} 个根节点</span>
     </div>
-    <Tree :data="treeData" @click="handleTreeClick" />
+    <Tree :data="treeData" @click="handleTreeClick" @drag="handleTreeDrag" />
   </div>
 </template>
 
@@ -70,6 +70,10 @@ const generateLargeData = () => {
 
 const handleTreeClick = (item: any) => {
   console.log('点击了节点:', item);
+};
+
+const handleTreeDrag = (draggedItem: any, targetItem: any, position: string) => {
+  console.log('拖拽完成:', { draggedItem, targetItem, position });
 };
 
 // 初始化时生成一些数据
