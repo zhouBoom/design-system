@@ -6,6 +6,17 @@
         <p>完整的设计系统组件库和使用指南</p>
       </div>
 
+      <!-- 树组件 -->
+      <section class="component-section">
+        <h2>树组件 Tree</h2>
+        <div class="component-demo">
+          <Tree :data="treeData" :height="400" />
+        </div>
+        <div class="code-example">
+          <pre><code>&lt;Tree :data="treeData" :height="400" /&gt;</code></pre>
+        </div>
+      </section>
+
       <!-- 按钮组件 -->
       <section class="component-section">
         <h2>按钮 Buttons</h2>
@@ -133,6 +144,66 @@
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import Tree from '../components/Tree.vue';
+
+// 生成2000条数据的树结构
+function generateTreeData(): any[] {
+  const rootNodes: any[] = [];
+  const totalNodes = 2000;
+  const nodesPerLevel = 20;
+  const levels = 3;
+  
+  let idCounter = 1;
+  
+  for (let i = 0; i < nodesPerLevel; i++) {
+    const rootId = idCounter++;
+    const rootNode: any = {
+      id: `node-${rootId}`,
+      label: `根节点 ${rootId}`,
+      children: []
+    };
+    
+    // 添加二级节点
+    for (let j = 0; j < nodesPerLevel; j++) {
+      const level2Id = idCounter++;
+      const level2Node: any = {
+        id: `node-${level2Id}`,
+        label: `二级节点 ${level2Id}`,
+        children: []
+      };
+      
+      // 添加三级节点
+      for (let k = 0; k < nodesPerLevel; k++) {
+        const level3Id = idCounter++;
+        const level3Node = {
+          id: `node-${level3Id}`,
+          label: `三级节点 ${level3Id}`
+        };
+        level2Node.children.push(level3Node);
+        
+        // 当达到总节点数时停止
+        if (idCounter > totalNodes) break;
+      }
+      
+      rootNode.children.push(level2Node);
+      
+      // 当达到总节点数时停止
+      if (idCounter > totalNodes) break;
+    }
+    
+    rootNodes.push(rootNode);
+    
+    // 当达到总节点数时停止
+    if (idCounter > totalNodes) break;
+  }
+  
+  return rootNodes;
+}
+
+const treeData = generateTreeData();
+</script>
 
 <style scoped>
 .components-page {
