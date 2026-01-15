@@ -11,6 +11,7 @@
             <li><router-link to="/" class="nav-link">首页</router-link></li>
             <li><router-link to="/components" class="nav-link">组件库</router-link></li>
             <li><router-link to="/tree-test" class="nav-link">Tree 测试</router-link></li>
+            <li><router-link to="/gantt-test" class="nav-link">Gantt 测试</router-link></li>
             <li><router-link to="/products" class="nav-link">产品展示</router-link></li>
             <li><router-link to="/about" class="nav-link">关于我们</router-link></li>
           </ul>
