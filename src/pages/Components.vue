@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import { ref } from 'vue';
 import Tree from '../components/Tree.vue';
-
+import GanttChart from '../components/gantt/GanttChart.vue';
+import GridLayout from '../components/grid-layout/GridLayout.vue';
+import type { GridItem } from '../components/grid-layout/type';
+import type { GanttTask as GanttChartTask, GanttConfig as GanttChartConfig } from '../components/gantt/type';
 const treeData = [
   {
     id: 1,
@@ -61,6 +65,49 @@ const treeData = [
 
 const handleTreeClick = (item: any) => {
   console.log('点击了节点:', item);
+};
+
+const gridItems = ref<GridItem[]>([
+  { id: '1', x: 0, y: 0, w: 2, h: 2 },
+  { id: '2', x: 2, y: 0, w: 2, h: 1 },
+  { id: '3', x: 4, y: 0, w: 2, h: 3 },
+  { id: '4', x: 0, y: 2, w: 2, h: 2 },
+  { id: '5', x: 2, y: 1, w: 2, h: 3 },
+]);
+
+const gridConfig = {
+  cols: 6,
+  rowHeight: 100,
+  margin: [10, 10] as [number, number],
+  containerWidth: 800,
+};
+
+const ganttTasks = ref<GanttChartTask[]>([
+  { id: '1', name: '需求分析', startDate: new Date('2024-01-01'), endDate: new Date('2024-01-10'), progress: 100, color: '#1890ff' },
+  { id: '2', name: '系统设计', startDate: new Date('2024-01-08'), endDate: new Date('2024-01-20'), progress: 80, color: '#52c41a' },
+  { id: '3', name: '开发阶段', startDate: new Date('2024-01-15'), endDate: new Date('2024-02-20'), progress: 60, color: '#faad14' },
+  { id: '4', name: '测试阶段', startDate: new Date('2024-02-10'), endDate: new Date('2024-03-05'), progress: 30, color: '#f5222d' },
+  { id: '5', name: '部署上线', startDate: new Date('2024-03-01'), endDate: new Date('2024-03-10'), progress: 10, color: '#722ed1' },
+]);
+
+const ganttConfig: GanttChartConfig = {
+  startDate: new Date('2024-01-01'),
+  endDate: new Date('2024-03-15'),
+  cellWidth: 50,
+  cellHeight: 30,
+  tableWidth: 300,
+  rowHeight: 50,
+};
+
+const handleGridUpdate = (items: GridItem[]) => {
+  gridItems.value = items;
+};
+
+const handleTaskUpdate = (task: GanttChartTask) => {
+  const index = ganttTasks.value.findIndex(t => t.id === task.id);
+  if (index !== -1) {
+    ganttTasks.value[index] = task;
+  }
 };
 </script>
 
@@ -182,6 +229,58 @@ const handleTreeClick = (item: any) => {
         </div>
         <div class="code-example">
           <pre><code>&lt;Tree :data="treeData" @click="handleTreeClick" /&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- 网格布局组件 -->
+      <section class="component-section">
+        <h2>网格布局组件 GridLayout</h2>
+        <p>支持拖拽调整、网格对齐、碰撞检测与挤压、自动向上吸附</p>
+        <div class="component-demo">
+          <GridLayout 
+            :items="gridItems" 
+            :config="gridConfig"
+            @update:items="handleGridUpdate"
+          >
+            <template #default="{ item }">
+              <div style="height: 100%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                组件 {{ item.id }}
+              </div>
+            </template>
+          </GridLayout>
+        </div>
+        <div class="code-example">
+          <pre><code>&lt;GridLayout 
+  :items="gridItems" 
+  :config="gridConfig"
+  @update:items="handleGridUpdate"
+&gt;
+  &lt;template #default="{ item }"&gt;
+    &lt;div&gt;组件 \{\{ item.id \}\}&lt;/div&gt;
+  &lt;/template&gt;
+&lt;/GridLayout&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- 甘特图组件 -->
+      <section class="component-section">
+        <h2>甘特图组件 GanttChart</h2>
+        <p>支持任务拖拽调整时间、进度显示、虚拟滚动</p>
+        <div class="component-demo">
+          <GanttChart 
+            :tasks="ganttTasks" 
+            :config="ganttConfig"
+            height="500"
+            @task-update="handleTaskUpdate"
+          />
+        </div>
+        <div class="code-example">
+          <pre><code>&lt;GanttChart 
+  :tasks="ganttTasks" 
+  :config="ganttConfig"
+  height="500"
+  @task-update="handleTaskUpdate"
+/&gt;</code></pre>
         </div>
       </section>
 
