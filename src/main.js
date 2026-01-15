@@ -9,13 +9,15 @@ import Components from './pages/Components.vue'
 import Products from './pages/Products.vue'
 import About from './pages/About.vue'
 import TreeTest from './components/TreeTest.vue'
+import GanttTest from './pages/GanttTest.vue'
 
 const routes = [
     { path: '/', component: Home },
     { path: '/components', component: Components },
     { path: '/products', component: Products },
     { path: '/about', component: About },
-    { path: '/tree-test', component: TreeTest }
+    { path: '/tree-test', component: TreeTest },
+    { path: '/gantt-test', component: GanttTest }
 ]
 
 const router = createRouter({

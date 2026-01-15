@@ -13,6 +13,7 @@
             <li><router-link to="/tree-test" class="nav-link">Tree 测试</router-link></li>
             <li><router-link to="/products" class="nav-link">产品展示</router-link></li>
             <li><router-link to="/about" class="nav-link">关于我们</router-link></li>
+            <li><router-link to="/gantt-test" class="nav-link">甘特图测试</router-link></li>
           </ul>
         </div>
       </div>
