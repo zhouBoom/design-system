@@ -6,6 +6,70 @@
         <p>完整的设计系统组件库和使用指南</p>
       </div>
 
+      <!-- 可拖拽网格布局组件 -->
+      <section class="component-section">
+        <h2>可拖拽网格布局 Draggable Grid Layout</h2>
+        <p>支持网格对齐、碰撞检测与自动吸附的可拖拽网格布局系统。</p>
+        <div class="grid-layout-demo">
+          <GridLayout
+            :items="gridItems"
+            :config="gridConfig"
+            :components="registeredComponents"
+            @update:items="handleGridUpdate"
+          />
+        </div>
+        <div class="code-example">
+          <pre><code>&lt;template&gt;
+  &lt;GridLayout
+    :items="gridItems"
+    :config="gridConfig"
+    :components="registeredComponents"
+    @update:items="handleGridUpdate"
+  /&gt;
+&lt;/template&gt;
+
+&lt;script setup&gt;
+import { ref } from 'vue'
+import { GridLayout } from './components/grid-layout'
+import { GanttChart } from './components/gantt'
+import SampleCard from './components/SampleCard.vue'
+
+const gridItems = ref([
+  {
+    id: 'gantt-1',
+    x: 0,
+    y: 0,
+    width: 8,
+    height: 6,
+    component: 'GanttChart',
+    props: { tasks, columns, startDate, endDate }
+  },
+  {
+    id: 'card-1',
+    x: 8,
+    y: 0,
+    width: 4,
+    height: 3,
+    component: 'SampleCard',
+    props: { title: '统计卡片' }
+  }
+])
+
+const gridConfig = {
+  columnCount: 12,
+  rowHeight: 50,
+  columnWidth: 80,
+  gap: 10
+}
+
+const registeredComponents = {
+  GanttChart,
+  SampleCard
+}
+&lt;/script&gt;</code></pre>
+        </div>
+      </section>
+
       <!-- 按钮组件 -->
       <section class="component-section">
         <h2>按钮 Buttons</h2>
@@ -347,5 +411,239 @@ const tasks: GanttTask[] = [
   .demo-group {
     flex-direction: column;
   }
+}
+
+.grid-layout-demo {
+  min-height: 600px;
+  margin-bottom: var(--space-xl);
+}
+</style>
+
+<script setup>
+import { ref, markRaw } from 'vue'
+import { GridLayout } from '../components/grid-layout'
+import { GanttChart } from '../components/gantt'
+
+const ganttColumns = [
+  { key: 'name', label: '任务名称', width: 150, sortable: true },
+  { key: 'assignee', label: '负责人', width: 100, sortable: true },
+  { key: 'startDate', label: '开始日期', width: 100, sortable: true },
+  { key: 'endDate', label: '结束日期', width: 100, sortable: true }
+]
+
+const ganttTasks = [
+  {
+    id: '1',
+    name: '项目规划',
+    startDate: new Date(2025, 0, 15),
+    endDate: new Date(2025, 1, 15),
+    progress: 1.0,
+    color: '#2563eb',
+    assignee: '张三'
+  },
+  {
+    id: '2',
+    name: '设计阶段',
+    startDate: new Date(2025, 1, 1),
+    endDate: new Date(2025, 2, 15),
+    progress: 0.6,
+    color: '#10b981',
+    assignee: '李四'
+  },
+  {
+    id: '3',
+    name: '开发阶段',
+    startDate: new Date(2025, 2, 1),
+    endDate: new Date(2025, 4, 15),
+    progress: 0.3,
+    color: '#f59e0b',
+    assignee: '王五'
+  }
+]
+
+const SimpleCard = {
+  name: 'SimpleCard',
+  props: ['title', 'content'],
+  template: `
+    <div class="simple-card">
+      <h4>{{ title }}</h4>
+      <p>{{ content }}</p>
+    </div>
+  `
+}
+
+const SimpleChart = {
+  name: 'SimpleChart',
+  template: `
+    <div class="simple-chart">
+      <h4>数据统计</h4>
+      <div class="chart-bars">
+        <div class="chart-bar" style="height: 60%">60%</div>
+        <div class="chart-bar" style="height: 80%">80%</div>
+        <div class="chart-bar" style="height: 45%">45%</div>
+        <div class="chart-bar" style="height: 90%">90%</div>
+      </div>
+    </div>
+  `
+}
+
+const SimpleList = {
+  name: 'SimpleList',
+  template: `
+    <div class="simple-list">
+      <h4>任务列表</h4>
+      <ul>
+        <li>项目需求分析</li>
+        <li>架构设计评审</li>
+        <li>代码开发</li>
+        <li>测试与部署</li>
+      </ul>
+    </div>
+  `
+}
+
+const gridItems = ref([
+  {
+    id: 'gantt-1',
+    x: 0,
+    y: 0,
+    width: 8,
+    height: 6,
+    component: 'GanttChart',
+    props: {
+      tasks: ganttTasks,
+      columns: ganttColumns,
+      startDate: new Date('2025, 0, 1'),
+      endDate: new Date('2025, 5, 30')
+    }
+  },
+  {
+    id: 'card-1',
+    x: 8,
+    y: 0,
+    width: 4,
+    height: 3,
+    component: 'SimpleCard',
+    props: {
+      title: '项目概览',
+      content: '这是一个可拖拽的卡片组件，支持网格对齐和碰撞检测。'
+    }
+  },
+  {
+    id: 'chart-1',
+    x: 8,
+    y: 3,
+    width: 4,
+    height: 3,
+    component: 'SimpleChart',
+    props: {}
+  },
+  {
+    id: 'list-1',
+    x: 0,
+    y: 6,
+    width: 6,
+    height: 3,
+    component: 'SimpleList',
+    props: {}
+  }
+])
+
+const gridConfig = {
+  columnCount: 12,
+  rowHeight: 50,
+  columnWidth: 80,
+  gap: 10,
+  containerPadding: 20
+}
+
+const registeredComponents = {
+  GanttChart: markRaw(GanttChart),
+  SimpleCard,
+  SimpleChart,
+  SimpleList
+}
+
+const handleGridUpdate = (items) => {
+  gridItems.value = items
+}
+</script>
+
+<style scoped>
+.simple-card {
+  padding: 16px;
+}
+
+.simple-card h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.simple-card p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.simple-chart {
+  padding: 16px;
+}
+
+.simple-chart h4 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 100px;
+}
+
+.chart-bar {
+  flex: 1;
+  background: linear-gradient(to top, #3b82f6, #60a5fa);
+  border-radius: 4px 4px 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  font-size: 12px;
+  color: white;
+  min-height: 20px;
+}
+
+.simple-list {
+  padding: 16px;
+}
+
+.simple-list h4 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.simple-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simple-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.simple-list li:last-child {
+  border-bottom: none;
 }
 </style>
