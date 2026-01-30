@@ -10,6 +10,9 @@
           <ul class="nav-links">
             <li><router-link to="/" class="nav-link">首页</router-link></li>
             <li><router-link to="/components" class="nav-link">组件库</router-link></li>
+            <li><router-link to="/demo" class="nav-link">组件演示</router-link></li>
+            <li><router-link to="/test" class="nav-link">网格测试</router-link></li>
+            <li><router-link to="/drag-test" class="nav-link">拖拽测试</router-link></li>
             <li><router-link to="/gantt" class="nav-link">甘特图</router-link></li>
             <li><router-link to="/products" class="nav-link">产品展示</router-link></li>
             <li><router-link to="/about" class="nav-link">关于我们</router-link></li>
