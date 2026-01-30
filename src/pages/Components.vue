@@ -6,6 +6,36 @@
         <p>完整的设计系统组件库和使用指南</p>
       </div>
 
+      <!-- 甘特图组件 -->
+      <section class="component-section">
+        <h2>甘特图 GanttChart</h2>
+        <p class="component-description">基于 Vue 3 + TypeScript 实现的轻量化甘特图组件，支持虚拟滚动、时间刻度计算和拖拽吸附功能。</p>
+        <div class="gantt-demo">
+          <GanttChart :tasks="demoTasks" :options="ganttOptions" @task-change="handleTaskChange" />
+        </div>
+        <div class="code-example">
+          <pre><code>&lt;template&gt;
+  &lt;GanttChart :tasks="tasks" :options="options" @task-change="handleTaskChange" /&gt;
+&lt;/template&gt;
+
+&lt;script setup lang="ts"&gt;
+import { ref } from 'vue'
+import { GanttChart } from '@/components/GanttChart'
+
+const tasks = ref([
+  { id: 1, name: '任务1', start: '2024-01-01', end: '2024-01-15', progress: 50 },
+  { id: 2, name: '任务2', start: '2024-01-10', end: '2024-01-20', progress: 30 },
+])
+
+const options = {
+  rowHeight: 40,
+  cellWidth: 40,
+  timeUnit: 'day',
+}
+&lt;/script&gt;</code></pre>
+        </div>
+      </section>
+
       <!-- 按钮组件 -->
       <section class="component-section">
         <h2>按钮 Buttons</h2>
@@ -133,6 +163,132 @@
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { GanttChart } from '@/components/GanttChart'
+import type { GanttTask, GanttOptions } from '@/components/GanttChart'
+
+const today = new Date()
+const formatDate = (date: Date) => {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+const addDays = (date: Date, days: number) => {
+  const result = new Date(date)
+  result.setDate(result.getDate() + days)
+  return result
+}
+
+const demoTasks = ref<GanttTask[]>([
+  {
+    id: '1',
+    name: '项目规划',
+    start: formatDate(today),
+    end: formatDate(addDays(today, 5)),
+    progress: 100,
+    color: '#3b82f6',
+  },
+  {
+    id: '2',
+    name: '需求分析',
+    start: formatDate(addDays(today, 3)),
+    end: formatDate(addDays(today, 8)),
+    progress: 80,
+    color: '#10b981',
+  },
+  {
+    id: '3',
+    name: 'UI设计',
+    start: formatDate(addDays(today, 6)),
+    end: formatDate(addDays(today, 12)),
+    progress: 60,
+    color: '#f59e0b',
+    children: [
+      {
+        id: '3-1',
+        name: '原型设计',
+        start: formatDate(addDays(today, 6)),
+        end: formatDate(addDays(today, 9)),
+        progress: 100,
+        color: '#f59e0b',
+      },
+      {
+        id: '3-2',
+        name: '视觉设计',
+        start: formatDate(addDays(today, 8)),
+        end: formatDate(addDays(today, 12)),
+        progress: 40,
+        color: '#f59e0b',
+      },
+    ],
+  },
+  {
+    id: '4',
+    name: '前端开发',
+    start: formatDate(addDays(today, 10)),
+    end: formatDate(addDays(today, 20)),
+    progress: 30,
+    color: '#8b5cf6',
+    children: [
+      {
+        id: '4-1',
+        name: '组件开发',
+        start: formatDate(addDays(today, 10)),
+        end: formatDate(addDays(today, 15)),
+        progress: 50,
+        color: '#8b5cf6',
+      },
+      {
+        id: '4-2',
+        name: '页面集成',
+        start: formatDate(addDays(today, 14)),
+        end: formatDate(addDays(today, 20)),
+        progress: 10,
+        color: '#8b5cf6',
+      },
+    ],
+  },
+  {
+    id: '5',
+    name: '后端开发',
+    start: formatDate(addDays(today, 8)),
+    end: formatDate(addDays(today, 18)),
+    progress: 45,
+    color: '#ec4899',
+  },
+  {
+    id: '6',
+    name: '测试与验收',
+    start: formatDate(addDays(today, 18)),
+    end: formatDate(addDays(today, 25)),
+    progress: 0,
+    color: '#6b7280',
+  },
+  {
+    id: '7',
+    name: '上线部署',
+    start: formatDate(addDays(today, 23)),
+    end: formatDate(addDays(today, 28)),
+    progress: 0,
+    color: '#ef4444',
+  },
+])
+
+const ganttOptions = ref<GanttOptions>({
+  rowHeight: 40,
+  timelineHeaderHeight: 60,
+  cellWidth: 50,
+  timeUnit: 'day',
+})
+
+const handleTaskChange = (task: GanttTask) => {
+  console.log('Task changed:', task)
+}
+</script>
 
 <style scoped>
 .components-page {
@@ -262,6 +418,20 @@
 .card-icon {
   font-size: 2.5rem;
   margin-bottom: var(--space-md);
+}
+
+.component-description {
+  color: var(--gray-600);
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-base);
+}
+
+.gantt-demo {
+  height: 500px;
+  margin-bottom: var(--space-xl);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
 @media (max-width: 768px) {
