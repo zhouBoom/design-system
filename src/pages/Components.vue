@@ -108,6 +108,65 @@
         </div>
       </section>
 
+      <!-- 甘特图组件 -->
+      <section class="component-section">
+        <h2>甘特图 Gantt Chart</h2>
+        <p>基于 Vue 3 + TypeScript 的轻量级甘特图组件，支持双向同步虚拟滚动、任务拖拽与磁吸效果。</p>
+        <div class="component-demo">
+          <div class="demo-description">
+            <h3>主要特性</h3>
+            <ul>
+              <li>双向同步虚拟滚动：左侧表格和右侧时间轴共享垂直滚动条</li>
+              <li>基于时间的任务条定位：使用 useTimeScale 逻辑函数计算任务条位置</li>
+              <li>任务条拖拽与磁吸：支持拖拽调整任务时间，带有磁吸效果</li>
+              <li>响应式设计：自适应不同屏幕尺寸</li>
+              <li>TypeScript 支持：完整的类型定义</li>
+            </ul>
+          </div>
+          <div class="demo-actions">
+            <router-link to="/gantt" class="btn btn-primary">查看甘特图演示</router-link>
+          </div>
+        </div>
+        <div class="code-example">
+          <pre><code>&lt;template&gt;
+  &lt;GanttChart
+    :tasks="tasks"
+    :columns="columns"
+    :start-date="startDate"
+    :end-date="endDate"
+    @task-update="handleTaskUpdate"
+    @task-select="handleTaskSelect"
+  /&gt;
+&lt;/template&gt;
+
+&lt;script setup&gt;
+import { GanttChart } from './components/gantt'
+import type { GanttTask, GanttColumn } from './components/gantt/types'
+
+const columns: GanttColumn[] = [
+  { key: 'name', label: '任务名称', width: 200, sortable: true },
+  { key: 'assignee', label: '负责人', width: 120, sortable: true },
+  { key: 'startDate', label: '开始日期', width: 120, sortable: true },
+  { key: 'endDate', label: '结束日期', width: 120, sortable: true },
+  { key: 'progress', label: '进度', width: 80, sortable: true }
+]
+
+const tasks: GanttTask[] = [
+  {
+    id: '1',
+    name: '项目规划',
+    startDate: new Date('2025-01-15'),
+    endDate: new Date('2025-02-15'),
+    progress: 1.0,
+    color: '#2563eb',
+    assignee: '张三'
+  },
+  // 更多任务...
+]
+&lt;/script&gt;</code></pre>
+        </div>
+      </section>
+
       <!-- 设计令牌 -->
       <section class="component-section">
         <h2>设计令牌 Design Tokens</h2>
@@ -262,6 +321,26 @@
 .card-icon {
   font-size: 2.5rem;
   margin-bottom: var(--space-md);
+}
+
+.demo-description h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-md);
+  color: var(--gray-800);
+}
+
+.demo-description ul {
+  list-style-type: disc;
+  margin-left: var(--space-lg);
+  color: var(--gray-600);
+}
+
+.demo-description li {
+  margin-bottom: var(--space-sm);
+}
+
+.demo-actions {
+  margin-top: var(--space-lg);
 }
 
 @media (max-width: 768px) {
